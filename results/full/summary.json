@@ -1,0 +1,46 @@
+{
+  "scenario": "full",
+  "subject": {
+    "repo": "JodaOrg/joda-money",
+    "sha": "39d5bbf91c01dcac8234cc2fb3ac167320df670c"
+  },
+  "mutants": 941,
+  "killed": 770,
+  "timedOut": 0,
+  "survived": 164,
+  "noCoverage": 7,
+  "other": {},
+  "score": 81.83,
+  "testStrength": 82.44,
+  "survivedByMutator": {
+    "VoidMethodCallMutator": 73,
+    "ConditionalsBoundaryMutator": 37,
+    "MathMutator": 22,
+    "NegateConditionalsMutator": 21,
+    "NullReturnValsMutator": 5,
+    "PrimitiveReturnsMutator": 3,
+    "EmptyObjectReturnValsMutator": 2,
+    "BooleanFalseReturnValsMutator": 1
+  },
+  "survivedByFile": {
+    "org/joda/money/format/MoneyAmountStyle.java": 45,
+    "org/joda/money/BigMoney.java": 32,
+    "org/joda/money/format/AmountPrinterParser.java": 15,
+    "org/joda/money/DefaultCurrencyUnitDataProvider.java": 14,
+    "org/joda/money/Money.java": 14,
+    "org/joda/money/format/MoneyFormatterBuilder.java": 13,
+    "org/joda/money/format/MoneyFormatter.java": 12,
+    "org/joda/money/CurrencyUnit.java": 7,
+    "org/joda/money/format/MoneyParseContext.java": 5,
+    "org/joda/money/MoneyUtils.java": 4,
+    "org/joda/money/CurrencyUnitDataProvider.java": 1,
+    "org/joda/money/format/MoneyPrintContext.java": 1,
+    "org/joda/money/format/SignedPrinterParser.java": 1
+  },
+  "noCoverageByFile": {
+    "org/joda/money/CurrencyUnit.java": 3,
+    "org/joda/money/format/SignedPrinterParser.java": 2,
+    "org/joda/money/format/MoneyAmountStyle.java": 1,
+    "org/joda/money/format/MoneyPrintContext.java": 1
+  }
+}

@@ -1,0 +1,227 @@
+[
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "<init>",
+    "line": 73,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "<init>",
+    "line": 74,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "<init>",
+    "line": 75,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "<init>",
+    "line": 90,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "<init>",
+    "line": 91,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "withLocale",
+    "line": 126,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "printIO",
+    "line": 206,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "parseBigMoney",
+    "line": 230,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "ConditionalsBoundaryMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "parseBigMoney",
+    "line": 233,
+    "description": "changed conditional boundary"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "NegateConditionalsMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "parseBigMoney",
+    "line": 234,
+    "description": "negated conditional"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "NegateConditionalsMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "parseBigMoney",
+    "line": 236,
+    "description": "negated conditional"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatter.java",
+    "method": "parse",
+    "line": 278,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "NullReturnValsMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "appendCurrencyNumeric3Code",
+    "line": 119,
+    "description": "replaced return value with null for org/joda/money/format/MoneyFormatterBuilder::appendCurrencyNumeric3Code"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "NullReturnValsMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "appendCurrencyNumericCode",
+    "line": 130,
+    "description": "replaced return value with null for org/joda/money/format/MoneyFormatterBuilder::appendCurrencyNumericCode"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "NullReturnValsMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "appendCurrencySymbolLocalized",
+    "line": 144,
+    "description": "replaced return value with null for org/joda/money/format/MoneyFormatterBuilder::appendCurrencySymbolLocalized"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "NullReturnValsMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "appendLiteral",
+    "line": 158,
+    "description": "replaced return value with null for org/joda/money/format/MoneyFormatterBuilder::appendLiteral"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "append",
+    "line": 176,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "appendSigned",
+    "line": 244,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "appendSigned",
+    "line": 245,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "appendSigned",
+    "line": 246,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "toFormatter",
+    "line": 299,
+    "description": "removed call to org/joda/money/format/MoneyFormatter::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "ConditionalsBoundaryMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "parse",
+    "line": 341,
+    "description": "changed conditional boundary"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "ConditionalsBoundaryMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "parse",
+    "line": 363,
+    "description": "changed conditional boundary"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "MathMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "parse",
+    "line": 363,
+    "description": "Replaced integer addition with subtraction"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "mutator": "ConditionalsBoundaryMutator",
+    "file": "org/joda/money/format/MoneyFormatterBuilder.java",
+    "method": "parse",
+    "line": 365,
+    "description": "changed conditional boundary"
+  }
+]

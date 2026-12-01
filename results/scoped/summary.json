@@ -1,0 +1,27 @@
+{
+  "scenario": "scoped",
+  "subject": {
+    "repo": "JodaOrg/joda-money",
+    "sha": "39d5bbf91c01dcac8234cc2fb3ac167320df670c"
+  },
+  "mutants": 95,
+  "killed": 70,
+  "timedOut": 0,
+  "survived": 25,
+  "noCoverage": 0,
+  "other": {},
+  "score": 73.68,
+  "testStrength": 73.68,
+  "survivedByMutator": {
+    "VoidMethodCallMutator": 14,
+    "ConditionalsBoundaryMutator": 4,
+    "NullReturnValsMutator": 4,
+    "NegateConditionalsMutator": 2,
+    "MathMutator": 1
+  },
+  "survivedByFile": {
+    "org/joda/money/format/MoneyFormatterBuilder.java": 13,
+    "org/joda/money/format/MoneyFormatter.java": 12
+  },
+  "noCoverageByFile": {}
+}

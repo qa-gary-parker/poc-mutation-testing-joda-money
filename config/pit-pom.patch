@@ -1,0 +1,29 @@
+diff --git a/pom.xml b/pom.xml
+index c725b69..657591d 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -290,6 +290,24 @@
+           </dependency>
+         </dependencies>
+       </plugin>
++      <plugin>
++        <groupId>org.pitest</groupId>
++        <artifactId>pitest-maven</artifactId>
++        <version>1.30.2</version>
++        <dependencies>
++          <dependency>
++            <groupId>org.pitest</groupId>
++            <artifactId>pitest-junit5-plugin</artifactId>
++            <version>1.2.3</version>
++          </dependency>
++        </dependencies>
++        <configuration>
++          <timestampedReports>false</timestampedReports>
++          <outputFormats>
++            <param>XML</param>
++          </outputFormats>
++        </configuration>
++      </plugin>
+     </plugins>
+     <!-- Manage plugin versions -->
+     <pluginManagement>
