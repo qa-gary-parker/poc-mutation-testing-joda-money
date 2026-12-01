@@ -11,6 +11,7 @@ for m in ET.parse(xml_path).getroot():
     rows.append({
         "status": m.get("status"),
         "detected": m.get("detected") == "true",
+        "class": cls,
         "mutator": m.findtext("mutator").rsplit(".", 1)[-1],
         "file": f"{pkg}/{m.findtext('sourceFile')}",
         "method": m.findtext("mutatedMethod"),
@@ -32,6 +33,7 @@ ranked = lambda items, key: dict(sorted(collections.Counter(r[key] for r in item
 summary = {
     "scenario": scenario,
     "subject": {"repo": "JodaOrg/joda-money", "sha": sha},
+    "mutatedClasses": sorted({r["class"] for r in rows}),
     "mutants": total,
     "killed": by_status["KILLED"],
     "timedOut": by_status["TIMED_OUT"],

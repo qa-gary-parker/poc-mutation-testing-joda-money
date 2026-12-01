@@ -11,7 +11,7 @@ Survivors in an OSS subject are suite gaps, not bugs. Each one is a change to th
 | Scenario | Mutants | Killed | Survived | No coverage | Score | Test strength |
 |---|---|---|---|---|---|---|
 | `full` | 941 | 770 | 164 | 7 | 81.83% | 82.44% |
-| `scoped` (`MoneyFormatter*`) | 95 | 70 | 25 | 0 | 73.68% | 73.68% |
+| `scoped` (7 classes, below) | 95 | 70 | 25 | 0 | 73.68% | 73.68% |
 
 - Each scenario ran twice. Both runs gave the same counts and the same mutants (compared by file, line, mutator, method and description). The measure script fails if they differ.
 - Score = detected / all mutants, and equals the "Killed" percentage PIT prints. Test strength leaves out no-coverage mutants. The script checks its numbers against PIT's console line.
@@ -22,6 +22,8 @@ Survivors in an OSS subject are suite gaps, not bugs. Each one is a change to th
 
 - PIT's `withHistory` is the incremental mode: it reuses results for classes that did not change. In PIT 1.30.2 it fails at start-up with "History has been enabled but no history plugin has been installed". The open-source jar ships only a stub; the working history plugin is part of the commercial Arcmutate add-on.
 - The `scoped` scenario is the open-source alternative: restrict `-DtargetClasses` to the classes a change touches. Output: [`results/scoped/`](results/scoped/summary.json).
+- The pattern is `org.joda.money.format.MoneyFormatter*`. It matches 7 classes, listed in `mutatedClasses` in `results/scoped/summary.json`: `MoneyFormatter`, `MoneyFormatterBuilder` and its 5 nested classes. This is a slice of the `format` package, not one file.
+- Cost: `full` mutates 941 mutants, `scoped` 95. Quote the run times only from CI.
 - A scoped run does not know about the other classes, so it cannot be a repo-wide score.
 
 ## Run times

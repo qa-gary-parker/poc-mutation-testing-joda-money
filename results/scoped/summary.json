@@ -4,6 +4,15 @@
     "repo": "JodaOrg/joda-money",
     "sha": "39d5bbf91c01dcac8234cc2fb3ac167320df670c"
   },
+  "mutatedClasses": [
+    "org.joda.money.format.MoneyFormatter",
+    "org.joda.money.format.MoneyFormatterBuilder",
+    "org.joda.money.format.MoneyFormatterBuilder$SingletonPrinters",
+    "org.joda.money.format.MoneyFormatterBuilder$Singletons",
+    "org.joda.money.format.MoneyFormatterBuilder$Singletons$1",
+    "org.joda.money.format.MoneyFormatterBuilder$Singletons$2",
+    "org.joda.money.format.MoneyFormatterBuilder$Singletons$3"
+  ],
   "mutants": 95,
   "killed": 70,
   "timedOut": 0,
