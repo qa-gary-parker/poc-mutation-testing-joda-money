@@ -12,6 +12,8 @@ case "$SCENARIO" in
   *) echo "unknown scenario $SCENARIO" >&2; exit 1 ;;
 esac
 
+# One JVM per mutant: joda-money's tests share static state (the currency registry), so results depend on test order otherwise.
+PIT_FLAGS=(-Dthreads=4 -DmutationUnitSize=1 -DtimeoutConstant=20000)
 OUT=$ROOT/results/$SCENARIO
 rm -rf "$OUT"; mkdir -p "$OUT"
 reset_subject
@@ -25,7 +27,7 @@ times=()
 for i in $(seq "$RUNS"); do
   rm -rf "$ROOT/subject/target/pit-reports"
   start=$(date +%s)
-  mvnd test-compile org.pitest:pitest-maven:mutationCoverage -Dthreads=4 ${FLAGS[@]+"${FLAGS[@]}"} > "$OUT/pit-$i.raw" 2>&1
+  mvnd test-compile org.pitest:pitest-maven:mutationCoverage "${PIT_FLAGS[@]}" ${FLAGS[@]+"${FLAGS[@]}"} > "$OUT/pit-$i.raw" 2>&1
   times+=($(( $(date +%s) - start )))
   mkdir -p "$OUT/run-$i"
   cp "$ROOT/subject/target/pit-reports/mutations.xml" "$OUT/run-$i/mutations.xml"
@@ -43,5 +45,5 @@ rm -rf "$OUT/run-1" "$OUT/run-2"
 jq -n --arg date "$(date +%F)" --arg os "$(uname -sr) $(uname -m)" --arg times "${times[*]}" \
   --arg cpu "$(sysctl -n machdep.cpu.brand_string 2>/dev/null || grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | xargs) x $(getconf _NPROCESSORS_ONLN)" \
   --arg jdk "$(docker run --rm "$IMAGE" java -version 2>&1 | head -1)" \
-  '{date: $date, jdk: $jdk, pitest: "1.30.2", pitestJunit5Plugin: "1.2.3", threads: 4, os: $os, cpu: $cpu, pitSeconds: ($times | split(" ") | map(tonumber)), note: "Local run. Quote run times only from CI."}' > "$OUT/env.json"
+  '{date: $date, jdk: $jdk, pitest: "1.30.2", pitestJunit5Plugin: "1.2.3", threads: 4, mutationUnitSize: 1, timeoutConstantMs: 20000, os: $os, cpu: $cpu, pitSeconds: ($times | split(" ") | map(tonumber)), note: "Local run. Quote run times only from CI."}' > "$OUT/env.json"
 jq -r '"\(.scenario): \(.mutants) mutants, score \(.score)%, survived \(.survived), no coverage \(.noCoverage)"' "$OUT/summary.json"

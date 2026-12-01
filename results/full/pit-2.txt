@@ -2,7 +2,7 @@
 ================================================================================
 >> Line Coverage (for mutated classes only): 1194/1231 (97%)
 >> 44 tests examined
->> Generated 941 mutations Killed 770 (82%)
+>> Generated 941 mutations Killed 768 (82%)
 >> Mutations with no coverage 7. Test strength 82%
->> Ran 21306 tests (22.64 tests per mutation)
+>> Ran 21312 tests (22.65 tests per mutation)
 Enhanced functionality available at https://www.arcmutate.com/

@@ -4,5 +4,5 @@
 >> 44 tests examined
 >> Generated 95 mutations Killed 70 (74%)
 >> Mutations with no coverage 0. Test strength 74%
->> Ran 3772 tests (39.71 tests per mutation)
+>> Ran 3793 tests (39.93 tests per mutation)
 Enhanced functionality available at https://www.arcmutate.com/

@@ -320,16 +320,6 @@
     "description": "Replaced XOR with AND"
   },
   {
-    "status": "SURVIVED",
-    "detected": false,
-    "class": "org.joda.money.CurrencyUnit",
-    "mutator": "NegateConditionalsMutator",
-    "file": "org/joda/money/CurrencyUnit.java",
-    "method": "registerCurrency",
-    "line": 229,
-    "description": "negated conditional"
-  },
-  {
     "status": "NO_COVERAGE",
     "detected": false,
     "class": "org.joda.money.CurrencyUnit",
@@ -357,6 +347,36 @@
     "file": "org/joda/money/CurrencyUnit.java",
     "method": "of",
     "line": 340,
+    "description": "removed call to org/joda/money/MoneyUtils::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "class": "org.joda.money.CurrencyUnit",
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/CurrencyUnit.java",
+    "method": "ofNumericCode",
+    "line": 375,
+    "description": "removed call to org/joda/money/MoneyUtils::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "class": "org.joda.money.CurrencyUnit",
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/CurrencyUnit.java",
+    "method": "of",
+    "line": 416,
+    "description": "removed call to org/joda/money/MoneyUtils::checkNotNull"
+  },
+  {
+    "status": "SURVIVED",
+    "detected": false,
+    "class": "org.joda.money.CurrencyUnit",
+    "mutator": "VoidMethodCallMutator",
+    "file": "org/joda/money/CurrencyUnit.java",
+    "method": "ofCountry",
+    "line": 435,
     "description": "removed call to org/joda/money/MoneyUtils::checkNotNull"
   },
   {
