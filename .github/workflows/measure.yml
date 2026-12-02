@@ -5,21 +5,27 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      scenario:
+        type: choice
+        options: [both, scoped, full]
+        default: both
 jobs:
   measure:
     runs-on: ubuntu-latest
+    env:
+      SCENARIOS: ${{ github.event_name != 'workflow_dispatch' && 'scoped' || inputs.scenario == 'both' && 'full scoped' || inputs.scenario }}
     steps:
       - uses: actions/checkout@v7
       - run: scripts/setup.sh
-      - run: scripts/measure.sh full
-      - run: scripts/measure.sh scoped
+      - run: for s in $SCENARIOS; do scripts/measure.sh "$s"; done
       - name: Results match the committed summaries
-        run: git diff --exit-code results/full/summary.json results/full/mutants.json results/scoped/summary.json results/scoped/mutants.json
+        run: for s in $SCENARIOS; do git diff --exit-code "results/$s/summary.json" "results/$s/mutants.json"; done
       - name: Run times
         if: always()
         run: |
-          for s in full scoped; do
-            echo "$s: $(jq -c '{jdk, pitest, threads, cpu, pitSeconds}' results/$s/env.json)" | tee -a "$GITHUB_STEP_SUMMARY"
+          for s in $SCENARIOS; do
+            echo "$s: $(jq -c '{jdk, pitest, threads, cpu, pitSeconds}' "results/$s/env.json")" | tee -a "$GITHUB_STEP_SUMMARY"
           done
       - uses: actions/upload-artifact@v7
         if: always()

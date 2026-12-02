@@ -37,6 +37,7 @@ The fix is `-DmutationUnitSize=1` (a fresh JVM per mutant) and `-DtimeoutConstan
 - The `scoped` scenario is the open-source alternative: restrict `-DtargetClasses` to the classes a change touches. Output: [`results/scoped/`](results/scoped/summary.json).
 - The pattern is `org.joda.money.format.MoneyFormatter*`. It matches 7 classes, listed in `mutatedClasses` in `results/scoped/summary.json`: `MoneyFormatter`, `MoneyFormatterBuilder` and its 5 nested classes. This is a slice of the `format` package, not one file.
 - Cost: `full` mutates 941 mutants, `scoped` 95. Both use the same settings, so their times are comparable. Quote the run times only from CI.
+- CI times ([run 46861226464](https://github.com/qa-gary-parker/poc-mutation-testing-joda-money/actions/runs/46861226464), 2 vCPU): `full` 2059 s and 2022 s, `scoped` 227 s and 227 s. Push and pull request CI runs `scoped` only. `full` runs on manual dispatch.
 - A scoped run does not know about the other classes, so it cannot be a repo-wide score.
 
 ## Run times
