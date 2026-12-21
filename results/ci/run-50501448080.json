@@ -1,0 +1,14 @@
+{
+  "run": "https://github.com/qa-gary-parker/poc-mutation-testing-joda-money/actions/runs/50501448080",
+  "commit": "cdc157b",
+  "runner": {
+    "image": "ubuntu-26.04",
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz x 2"
+  },
+  "pitest": "1.30.2",
+  "pitSeconds": {
+    "full": [2253, 2256],
+    "scoped": [248, 250]
+  },
+  "jobSeconds": 5099
+}
