@@ -33,7 +33,7 @@ The fix is `-DmutationUnitSize=1` (a fresh JVM per mutant) and `-DtimeoutConstan
 
 ## Incremental analysis
 
-- PIT's `withHistory` is the incremental mode: it reuses results for classes that did not change. In PIT 1.30.2 it fails at start-up with "History has been enabled but no history plugin has been installed". The open-source jar ships only a stub; the working history plugin is part of the commercial Arcmutate add-on.
+- PIT's `withHistory` is the incremental mode: it reuses results for classes that did not change. In PIT 1.30.2 it fails at start-up with "History has been enabled but no history plugin has been installed/activated." Output: [`results/history/`](results/history/pit.txt), from `scripts/history.sh`. The open-source jar ships only a stub (`ErroringHistoryFactory`, `NullHistory`). [Arcmutate's docs](https://docs.arcmutate.com/docs/history.html) say history is provided by its `arcmutate-base` plugin. [pitest.org](https://pitest.org/quickstart/incremental_analysis/) still describes the feature as built in.
 - The `scoped` scenario is the open-source alternative: restrict `-DtargetClasses` to the classes a change touches. Output: [`results/scoped/`](results/scoped/summary.json).
 - The pattern is `org.joda.money.format.MoneyFormatter*`. It matches 7 classes, listed in `mutatedClasses` in `results/scoped/summary.json`: `MoneyFormatter`, `MoneyFormatterBuilder` and its 5 nested classes. This is a slice of the `format` package, not one file.
 - Cost: `full` mutates 941 mutants, `scoped` 95. Both use the same settings, so their times are comparable. Quote the run times only from CI.

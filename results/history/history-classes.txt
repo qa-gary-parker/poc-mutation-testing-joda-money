@@ -1,0 +1,8 @@
+org/pitest/mutationtest/ClassHistory.class
+org/pitest/mutationtest/History.class
+org/pitest/mutationtest/HistoryFactory.class
+org/pitest/mutationtest/HistoryParams.class
+org/pitest/mutationtest/incremental/ErroringHistoryFactory.class
+org/pitest/mutationtest/incremental/HistoryListener.class
+org/pitest/mutationtest/incremental/HistoryResultInterceptor.class
+org/pitest/mutationtest/incremental/NullHistory.class
