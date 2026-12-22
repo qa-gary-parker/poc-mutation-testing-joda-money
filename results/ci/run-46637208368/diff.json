@@ -1,0 +1,111 @@
+{
+  "flippedBetweenDefaultRuns": [
+    {
+      "class": "org.joda.money.CurrencyUnit",
+      "method": "registerCurrency",
+      "line": 229,
+      "mutator": "NegateConditionalsMutator",
+      "description": "negated conditional",
+      "run1": {
+        "status": "SURVIVED",
+        "killingTest": null
+      },
+      "run2": {
+        "status": "KILLED",
+        "killingTest": "[method:test_registeredCurrency_nullCountry()]"
+      }
+    }
+  ],
+  "defaultVsFinal": [
+    {
+      "run": 1,
+      "statuses": {
+        "KILLED": 770,
+        "NO_COVERAGE": 7,
+        "SURVIVED": 164
+      },
+      "survivesOnlyInFinal": [
+        {
+          "class": "org.joda.money.CurrencyUnit",
+          "method": "of",
+          "line": 416,
+          "mutator": "VoidMethodCallMutator",
+          "description": "removed call to org/joda/money/MoneyUtils::checkNotNull",
+          "killingTests": [
+            "[method:test_factory_of_LocaleUK()]"
+          ]
+        },
+        {
+          "class": "org.joda.money.CurrencyUnit",
+          "method": "ofCountry",
+          "line": 435,
+          "mutator": "VoidMethodCallMutator",
+          "description": "removed call to org/joda/money/MoneyUtils::checkNotNull",
+          "killingTests": [
+            "[method:test_factory_ofCountry_String()]"
+          ]
+        },
+        {
+          "class": "org.joda.money.CurrencyUnit",
+          "method": "ofNumericCode",
+          "line": 375,
+          "mutator": "VoidMethodCallMutator",
+          "description": "removed call to org/joda/money/MoneyUtils::checkNotNull",
+          "killingTests": [
+            "[method:test_appendCurrencyNumeric3Code_parse_badCurrency()]"
+          ]
+        }
+      ],
+      "survivesOnlyInDefault": [
+        {
+          "class": "org.joda.money.CurrencyUnit",
+          "method": "registerCurrency",
+          "line": 229,
+          "mutator": "NegateConditionalsMutator",
+          "description": "negated conditional"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "statuses": {
+        "KILLED": 771,
+        "NO_COVERAGE": 7,
+        "SURVIVED": 163
+      },
+      "survivesOnlyInFinal": [
+        {
+          "class": "org.joda.money.CurrencyUnit",
+          "method": "of",
+          "line": 416,
+          "mutator": "VoidMethodCallMutator",
+          "description": "removed call to org/joda/money/MoneyUtils::checkNotNull",
+          "killingTests": [
+            "[method:test_factory_of_LocaleUK()]"
+          ]
+        },
+        {
+          "class": "org.joda.money.CurrencyUnit",
+          "method": "ofCountry",
+          "line": 435,
+          "mutator": "VoidMethodCallMutator",
+          "description": "removed call to org/joda/money/MoneyUtils::checkNotNull",
+          "killingTests": [
+            "[method:test_factory_ofCountry_String()]"
+          ]
+        },
+        {
+          "class": "org.joda.money.CurrencyUnit",
+          "method": "ofNumericCode",
+          "line": 375,
+          "mutator": "VoidMethodCallMutator",
+          "description": "removed call to org/joda/money/MoneyUtils::checkNotNull",
+          "killingTests": [
+            "[method:test_appendCurrencyNumeric3Code_parse_badCurrency()]"
+          ]
+        }
+      ],
+      "survivesOnlyInDefault": []
+    }
+  ]
+}

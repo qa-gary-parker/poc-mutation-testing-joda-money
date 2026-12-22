@@ -5,5 +5,13 @@
   "full": [
     "full: 941 mutants, score 81.83%, survived 164, no coverage 7",
     "full: 941 mutants, score 81.93%, survived 163, no coverage 7"
-  ]
+  ],
+  "statusNote": "No mutant timed out in either run. Per-mutant results: run-46637208368/",
+  "runSecondsFromLog": {
+    "run2": 180
+  },
+  "logTimestamps": {
+    "run1Done": "2026-12-01T11:35:18.91Z",
+    "run2Done": "2026-12-01T11:38:18.92Z"
+  }
 }
