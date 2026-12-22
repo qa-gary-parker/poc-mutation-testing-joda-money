@@ -4,7 +4,7 @@ PIT on a real open-source Java library: [joda-money](https://github.com/JodaOrg/
 
 ## Result
 
-**TLDR:** joda-money's 1,495 tests score 81.62% on PIT 1.30.2: 941 mutants, 768 detected, 166 survived, 7 with no coverage. Two runs gave the same score and the same undetected mutants with one JVM per mutant. PIT's defaults did not. PIT's incremental history does not work in the open-source release, so this repo measures a scoped run instead.
+**TLDR:** joda-money's 1,495 tests score 81.62% on PIT 1.30.2: 941 mutants, 768 detected, 166 survived, 7 with no coverage. Two runs gave the same score and the same undetected mutants with one JVM per mutant. PIT's default unit size and timeout did not. PIT's incremental history does not work in the open-source release, so this repo measures a scoped run instead.
 
 A survivor is a change to the code that no test noticed. It is not a bug in joda-money. Some survivors may be equivalent mutants, which no test can detect. This repo does not sort them.
 
@@ -20,10 +20,10 @@ A survivor is a change to the code that no test noticed. It is not a bug in joda
 
 ## Why one JVM per mutant
 
-PIT's defaults gave a different score on different runs. CI run 46637208368 produced 81.83% and 81.93% in one job. The PIT reports of both runs are in [`results/ci/run-46637208368/`](results/ci/run-46637208368/). [`diff.json`](results/ci/run-46637208368/diff.json), from `scripts/compare-default.py`, compares them with each other and with `results/full/`.
+PIT's default mutation unit size and timeout gave a different score on different runs. Those runs used `-Dthreads=4` and no other PIT setting. CI run 46637208368 produced 81.83% and 81.93% in one job. The PIT reports of both runs are in [`results/ci/run-46637208368/`](results/ci/run-46637208368/). [`diff.json`](results/ci/run-46637208368/diff.json), from `scripts/compare-default.py`, compares them with each other and with `results/full/`.
 
 - One mutant flipped: `CurrencyUnit.registerCurrency`, line 229, `NegateConditionalsMutator`. It survived in the first run and was killed in the second by `test_registeredCurrency_nullCountry`.
-- That test registers `TST` and expects `NullPointerException`. The mutant rejects any code that is not registered yet, with a different exception. So it survives only if `TST` is already in the static currency registry, left there earlier in the same JVM. No test resets the registry.
+- That test tries to register `TST` with a null country and expects `NullPointerException`. The mutant rejects any code that is not registered yet, with a different exception. So it survives only if `TST` is already in the static currency registry, left there by an earlier mutant in the same JVM. Without a mutation, no test registers `TST`, and no test resets the registry.
 - Three mutants were killed in both default runs and survive with one JVM per mutant. Each removes a `checkNotNull` call in `CurrencyUnit` (lines 375, 416 and 435). The tests that killed them pass a non-null argument, so the removed call cannot be the reason they failed. State left in the JVM is.
 - This is the whole difference between the first default run and the final result: 770 killed, minus these three, plus the line 229 mutant, is 768.
 

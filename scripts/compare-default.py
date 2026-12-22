@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compares the two PIT-default runs of CI run 46637208368 with each other and with results/full/mutants.json. Writes diff.json."""
+"""Compares the two runs of CI run 46637208368 (default unit size and timeout, 4 threads) with each other and with results/full/mutants.json. Writes diff.json."""
 import json, pathlib
 import xml.etree.ElementTree as ET
 from collections import Counter

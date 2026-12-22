@@ -1,7 +1,7 @@
 {
   "run": "https://github.com/qa-gary-parker/poc-mutation-testing-joda-money/actions/runs/46637208368",
   "commit": "95dabe1",
-  "note": "PIT defaults, before one JVM per mutant",
+  "note": "PIT's default mutation unit size and timeout with -Dthreads=4, before one JVM per mutant",
   "full": [
     "full: 941 mutants, score 81.83%, survived 164, no coverage 7",
     "full: 941 mutants, score 81.93%, survived 163, no coverage 7"
