@@ -119,6 +119,7 @@ const SPOKEN: [string, number, number][] = [
   ['hashCode arithmetic survivors', HASH.length, 16],
   ['default score, run 1', DEF_SCORES[0], 81.83],
   ['default score, run 2', DEF_SCORES[1], 81.93],
+  ['killed in default run 1', DIFF.defaultVsFinal[0].statuses.KILLED, 770],
   ['kills that do not repeat', FALSE_KILLS.length, 3],
   ['mutation unit size', ENV.mutationUnitSize, 1],
   ['default run, minutes', DEF_S / 60, 3],
@@ -207,8 +208,8 @@ const steps: Step[] = [
     },
   },
   {
-    cap: 'A bug in covered code can pass every test',
-    say: 'So a bug in covered code can pass every test.',
+    cap: 'Covered code can change and every test still passes',
+    say: 'So covered code can change, and every test still passes.',
     act: async (S) => {
       await S('retile', tileMarks('k', 'S', 's'));
       await S('append', '.chart', say(`<b>${F.survived}</b> of these ${F.mutants} changes: the tests run that code, and none of them fails`));
@@ -216,7 +217,7 @@ const steps: Step[] = [
   },
   {
     cap: 'BigMoney.of, line 80: PIT deletes the null check',
-    say: 'Here is one. PIT deletes the check that an amount is not null.',
+    say: 'Here is one of those changes. PIT deletes the check that an amount is not null.',
     act: async (S, until) => {
       await S('clear');
       await S('term', 'c', 'BigMoney.java', 'fail', 'big code');
@@ -464,12 +465,16 @@ const steps: Step[] = [
     },
   },
   {
-    cap: `${DIFF.defaultVsFinal[0].statuses.KILLED} − ${FALSE_KILLS.length} + 1 = ${F.killed} killed: ${fx(F.score)}%, lower than both`,
-    say: 'Those three now survive, and the one that moved is killed. So the score that repeats is lower than both of the others.',
+    cap: `Default run 1 killed ${DIFF.defaultVsFinal[0].statuses.KILLED} · fresh JVM per mutant: ${F.killed}, or ${fx(F.score)}%`,
+    say: 'The first default run killed seven hundred and seventy mutants. With fresh processes, those three survive, and the one that moved is killed. That makes seven hundred and sixty-eight, so the score that repeats is lower than both default scores.',
     act: async (S, until) => {
       await S('clear');
       await states(S, 'CurrencyUnit.java', 'default settings, then one fresh JVM per mutant', 3, 4);
-      await until(0.55);
+      await until(0.05);
+      await S('append', '.chart', say(`<b>${DIFF.defaultVsFinal[0].statuses.KILLED} killed</b> in default run 1`));
+      await until(0.4);
+      await S('append', '.chart .say', ` · ${FALSE_KILLS.length} of them now survive · line ${FLIP.line} is now killed`);
+      await until(0.72);
       await S('append', '.chart', `<div class="eq">${DIFF.defaultVsFinal[0].statuses.KILLED} − ${FALSE_KILLS.length} + 1 = <span class="g">${F.killed} killed</span></div>`);
     },
   },
