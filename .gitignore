@@ -1,2 +1,4 @@
 subject/
 .tmp/
+node_modules/
+video/out/

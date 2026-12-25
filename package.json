@@ -1,0 +1,9 @@
+{
+  "name": "poc-mutation-testing-joda-money-video",
+  "private": true,
+  "type": "module",
+  "description": "Walkthrough recorder only; the experiment itself is Java (see README).",
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}
