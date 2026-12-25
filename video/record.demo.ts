@@ -252,7 +252,7 @@ const steps: Step[] = [
     say: 'So what else do tests with ninety-seven percent coverage miss?',
     act: async (S) => {
       await S('clear');
-      await S('tiles', `${UNDETECTED} changes missed`, `${LINE_PCT}% of the lines run · ${F.mutants} changes`, tileMarks('k', 'S', 'S'), 'hero', TILE_COLS);
+      await S('tiles', `${UNDETECTED} changes missed`, `${F.mutants} changes: ${F.survived} survived + ${F.noCoverage} on lines no test runs`, tileMarks('k', 'S', 'S'), 'hero', TILE_COLS);
       await S('append', '.chart', '<div class="q">What else do they miss?</div>');
     },
   },
@@ -458,7 +458,7 @@ const steps: Step[] = [
       await until(0.2);
       await S('mark', 'm', 'mutationUnitSize=1');
       await until(0.45);
-      await S('code', 'm', '\none fresh JVM per mutant', 'add');
+      await S('code', 'm', '\none fresh Java process (JVM) per mutant', 'add');
       await until(0.7);
       await S('code', 'm', `run 1: ${fx(F.score)}%\nrun 2: ${fx(F.score)}%`, 'ins');
       await S('mark', 'm', 'run 2');
@@ -493,7 +493,7 @@ const steps: Step[] = [
     },
   },
   {
-    ch: 'The free-tier limit',
+    ch: 'The open-source limit',
     cap: `withHistory in open-source PIT ${ENV.pitest}: BUILD FAILURE`,
     say: 'At that price, you would rather skip the classes that did not change. There is a mode for that, called with history. In the open-source release, it stops with this error.',
     act: async (S, until) => {
