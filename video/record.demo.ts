@@ -526,14 +526,15 @@ const steps: Step[] = [
       await S('clear');
       await S('term', 'm', 'scripts/measure.sh', 'pass', 'big');
       await S('code', 'm', dedent(SCENARIOS).join('\n'));
-      await until(0.18);
+      await until(0.13);
       await S('mark', 'm', '-DtargetClasses');
-      await until(0.45);
+      await until(0.32);
       await S('clear');
       await S('chart', 'One run on CI, seconds', `fresh JVM per mutant in both · scoped = ${P.mutatedClasses.length} classes`, 'wide');
       await S('bar', `full, ${F.mutants} mutants`, FULL_1, FULL_1, 'warn', 's', false, 0);
+      await until(0.57);
       await S('bar', `scoped, ${P.mutants} mutants`, SCOPED_1, FULL_1, 'pass', 's', false, 0);
-      await until(0.82);
+      await until(0.78);
       await S('append', '.chart', say(`about <b>${Math.round(FULL_1 / SCOPED_1)} times</b> faster`));
     },
   },
