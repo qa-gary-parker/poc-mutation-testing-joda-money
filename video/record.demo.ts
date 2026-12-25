@@ -381,7 +381,7 @@ const steps: Step[] = [
       await S('clear');
       await S('term', 'h', 'MoneyAmountStyle.hashCode(), from mutants.json', 'fail', 'big');
       await S('code', 'h', HASH.slice(0, 6).map((m) => `line ${m.line}  ${m.description}`).join('\n'));
-      await S('label', 'h', `${HASH.length} survivors`, 'fail');
+      await S('label', 'h', `${HASH.length} arithmetic survivors`, 'fail');
       await S('code', 'h', `… ${HASH.length - 6} more`, 'm');
       await until(0.55);
       await S('mark', 'h', 'addition with subtraction');
@@ -507,7 +507,7 @@ const steps: Step[] = [
     },
   },
   {
-    cap: 'The jar only has ErroringHistoryFactory · Arcmutate sells the real one',
+    cap: 'Only factory implementation: ErroringHistoryFactory · the real one is paid',
     say: "The only history factory in the free jar is one that raises that error. The one that works is in a commercial plugin.",
     act: async (S, until) => {
       await S('clear');
