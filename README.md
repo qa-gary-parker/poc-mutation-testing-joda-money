@@ -76,3 +76,12 @@ Needs Docker, git, `jq` and Python 3. Maven and the JDK run in `maven:3-eclipse-
 - PIT runs with `-Dthreads=4 -DmutationUnitSize=1 -DtimeoutConstant=20000` and default mutators.
 
 joda-money is Apache-2.0 licensed. This is a proof of concept and not a maintained library.
+
+<!-- links:start -->
+## Links
+
+- Write-up: [PIT on joda-money: 97% Line Coverage, 81.62% Mutation Score, and an Open-Source Limit](https://garyparker.dev/blog/pit-java-mutation-testing-joda-money)
+- Video: [youtu.be/NiFcL-Fzz9Q](https://youtu.be/NiFcL-Fzz9Q)
+- More experiments: [garyparker.dev/measured](https://garyparker.dev/measured)
+- Newsletter: [garyparker.dev/newsletter](https://garyparker.dev/newsletter)
+<!-- links:end -->
