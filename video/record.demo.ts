@@ -521,7 +521,7 @@ const steps: Step[] = [
   },
   {
     cap: `-DtargetClasses: ${P.mutants} mutants in ${SCOPED_1} s · full run: ${F.mutants} in ${num(FULL_1)} s`,
-    say: 'The free way is to limit the run. Set target classes to the ones your change touches. I measured seven classes: ninety-five mutants, in about four minutes. That is about nine times faster.',
+    say: 'The free way is to limit the run. Set target classes to the ones your change touches. I measured seven classes, also with a fresh process for every mutant: ninety-five mutants, in about four minutes. That is about nine times faster than the full run with the same setting.',
     act: async (S, until) => {
       await S('clear');
       await S('term', 'm', 'scripts/measure.sh', 'pass', 'big');
